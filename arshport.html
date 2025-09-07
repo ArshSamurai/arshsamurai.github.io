@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portfolio | Arsh Samurai</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;600;700&display=swap" rel="stylesheet" />
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+
+    <style>
+        :root {
+            --gold-50: #FFF8DC;
+            --gold-100: #FFEFB3;
+            --gold-300: #FFD700;
+            --gold-400: #F4C430;
+            --gold-500: #DAA520;
+            --gold-700: #6E5612;
+            --ink-900: #0D0D0D;
+            --ink-800: #151515;
+            --ink-700: #1F1F1F;
+            --muted: #cbd5e1;
+            --muted-2: #94a3b8;
+
+            --ring: 0 0 0 2px var(--gold-300), 0 0 24px 0 var(--gold-400);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        html,
+        body {
+            height: 100%
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--ink-900);
+            color: #fff;
+            line-height: 1.6;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit
+        }
+
+        /* Navbar */
+        .navbar {
+            position: fixed;
+            inset-inline: 0;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 8%;
+            background: rgba(42, 36, 15, .65);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--gold-50);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, .2);
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--gold-300);
+            letter-spacing: .5px
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 28px
+        }
+
+        .nav-links a {
+            position: relative;
+            font-weight: 500;
+            color: #fff;
+            transition: color .3s;
+        }
+
+        .nav-links a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -6px;
+            height: 2px;
+            width: 0%;
+            background: linear-gradient(90deg, var(--gold-300), var(--gold-400));
+            transition: width .3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--gold-500)
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 1.6rem;
+            color: #fff;
+            cursor: pointer
+        }
+
+        @media (max-width:900px) {
+            .nav-links {
+                position: absolute;
+                top: 65px;
+                right: 0;
+                width: 240px;
+                display: none;
+                flex-direction: column;
+                background: #1a170b;
+                padding: 18px 16px;
+                border-left: 1px solid rgba(255, 215, 0, .25);
+                border-bottom: 1px solid rgba(255, 215, 0, .25);
+            }
+
+            .nav-links.show {
+                display: flex;
+                animation: slideDown .3s ease
+            }
+
+            @keyframes slideDown {
+                from {
+                    transform: translateY(-10px);
+                    opacity: 0
+                }
+
+                to {
+                    transform: translateY(0);
+                    opacity: 1
+                }
+            }
+
+            .menu-toggle {
+                display: block
+            }
+        }
+
+        /* Hero */
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 8%;
+            overflow: hidden;
+            background:
+                radial-gradient(1200px 600px at 80% 20%, rgba(255, 215, 0, .07), transparent 50%),
+                radial-gradient(800px 500px at 15% 85%, rgba(244, 196, 48, .08), transparent 60%),
+                url('./images/IMG_20250713_184752_014.webp') center/cover no-repeat;
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(0deg, rgba(13, 13, 13, .7), rgba(42, 36, 15, .6));
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px
+        }
+
+        .avatar-wrap {
+            position: relative;
+            width: 170px;
+            height: 170px;
+            border-radius: 50%;
+            padding: 4px;
+            background: conic-gradient(from 180deg, var(--gold-300), var(--gold-500), var(--gold-300));
+        }
+
+        .avatar-wrap::after {
+            content: "";
+            position: absolute;
+            inset: -8px;
+            border-radius: inherit;
+            filter: blur(14px);
+            background: conic-gradient(from 180deg, transparent 20%, rgba(255, 215, 0, .25), transparent 70%);
+            z-index: -1;
+        }
+
+        @keyframes spinRing {
+            to {
+                transform: rotate(360deg)
+            }
+        }
+
+        .hero img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            display: block;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, .45);
+        }
+
+        .hero h1 {
+            font-size: 2.6rem
+        }
+
+        .hero h1 span {
+            color: var(--gold-300)
+        }
+
+        .hero h2 {
+            color: var(--gold-300);
+            font-size: 1.2rem;
+            opacity: .95;
+            letter-spacing: .4px
+        }
+
+        /* Floating gold particles (canvas sits behind content) */
+        #goldParticles {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+            mix-blend-mode: screen;
+            opacity: .85;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-weight: 600;
+            transition: .25s;
+            position: relative;
+            isolation: isolate;
+            border: 1px solid rgba(255, 215, 0, .45);
+            color: #0f0f0f;
+            background: var(--gold-300);
+            box-shadow: 0 6px 24px rgba(255, 215, 0, .18);
+        }
+
+        .btn::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .45), transparent);
+            transform: skewX(-20deg) translateX(-120%);
+            filter: blur(1px);
+            transition: transform .7s;
+            z-index: -1;
+        }
+
+        .btn:hover {
+            background: var(--gold-400);
+            transform: translateY(-2px)
+        }
+
+        .btn:hover::after {
+            transform: skewX(-20deg) translateX(120%)
+        }
+
+        .socials a {
+            margin: 0 10px;
+            font-size: 1.4rem;
+            color: #fff;
+            transition: .3s
+        }
+
+        .socials a:hover {
+            color: var(--gold-500)
+        }
+
+        /* Section Base */
+        section {
+            padding: 90px 8%
+        }
+
+        section h2 {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 2rem;
+            color: var(--gold-300);
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        section h2::after {
+            content: "";
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: -10px;
+            width: 90px;
+            height: 2px;
+            background: linear-gradient(90deg, var(--gold-300), var(--gold-400));
+            box-shadow: 0 0 12px rgba(255, 215, 0, .55);
+        }
+
+        /* About */
+        .about-text {
+            max-width: 900px;
+            margin: auto;
+            text-align: center;
+            color: var(--muted)
+        }
+
+        .about-text p {
+            margin-bottom: 14px
+        }
+
+        .about-highlights {
+            margin: 28px 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+        }
+
+        .about-highlights div {
+            background: #22200f;
+            padding: 16px 18px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-weight: 600;
+            border: 1px solid rgba(255, 215, 0, .18);
+            transition: .3s;
+            transform-style: preserve-3d;
+        }
+
+        .about-highlights div:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--ring)
+        }
+
+        .about-highlights i {
+            color: var(--gold-300)
+        }
+
+        /* Skills */
+        .skills-container {
+            max-width: 880px;
+            margin: auto
+        }
+
+        .skills h3 {
+            margin: 42px 0 16px;
+            font-size: 1.25rem;
+            color: var(--gold-300);
+            border-left: 4px solid var(--gold-300);
+            padding-left: 10px;
+        }
+
+        .skill {
+            margin-bottom: 18px
+        }
+
+        .skill span {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px
+        }
+
+        .progress {
+            background: #2b2914;
+            border-radius: 10px;
+            overflow: hidden;
+            height: 22px;
+            border: 1px solid rgba(255, 215, 0, .18);
+        }
+
+        .progress-inner {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--gold-500), var(--gold-300));
+            text-align: right;
+            padding-right: 8px;
+            font-size: .85rem;
+            font-weight: 700;
+            color: #1c1606;
+            border-radius: 8px 0 0 8px;
+            box-shadow: inset 0 0 8px rgba(0, 0, 0, .25), 0 8px 18px rgba(255, 215, 0, .15);
+        }
+
+        /* Projects */
+        .projects-container {
+            max-width: 1100px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 28px
+        }
+
+        .project-item {
+            background: var(--ink-800);
+            border: 1px solid rgba(255, 215, 0, .18);
+            border-radius: 14px;
+            padding: 24px;
+            transition: .25s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-item::before {
+            content: "";
+            position: absolute;
+            inset: -40% -40% auto auto;
+            height: 180%;
+            background: radial-gradient(240px 120px at right 20% top 30%, rgba(255, 215, 0, .12), transparent 60%);
+            transform: rotate(15deg);
+        }
+
+        .project-item:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 0 24px rgba(255, 215, 0, .22)
+        }
+
+        .project-item h3 {
+            color: var(--gold-300);
+            margin-bottom: 10px
+        }
+
+        .project-item p {
+            color: var(--muted);
+            margin-bottom: 14px
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 16px
+        }
+
+        .tech-stack span {
+            background: #141414;
+            color: var(--gold-300);
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: .85rem;
+            font-weight: 600;
+            border: 1px solid rgba(255, 215, 0, .25);
+            transition: .25s;
+        }
+
+        .tech-stack span:hover {
+            background: var(--gold-500);
+            color: #0f0f0f;
+            transform: translateY(-2px)
+        }
+
+        .project-links {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap
+        }
+
+        .project-links a {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-weight: 700;
+            transition: .25s
+        }
+
+        .project-links a:first-child {
+            background: var(--gold-300);
+            color: #0f0f0f
+        }
+
+        .project-links a:first-child:hover {
+            background: var(--gold-400)
+        }
+
+        .project-links a.demo {
+            background: transparent;
+            border: 1px solid var(--gold-500);
+            color: var(--gold-300)
+        }
+
+        .project-links a.demo:hover {
+            background: var(--gold-500);
+            color: #0f0f0f
+        }
+
+        .project-links a.disabled {
+            opacity: .5;
+            pointer-events: none
+        }
+
+        /* Career (Timeline) */
+        .career {
+            max-width: 1200px;
+            margin: auto
+        }
+
+        .career-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 36px
+        }
+
+        .career-column h3 {
+            text-align: center;
+            margin-bottom: 18px;
+            color: var(--gold-300);
+            font-size: 1.3rem;
+            border-bottom: 1px solid rgba(255, 215, 0, .25);
+            padding-bottom: 8px;
+        }
+
+        .timeline {
+            position: relative;
+            border-left: 2px solid rgba(255, 215, 0, .35);
+            padding-left: 18px
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 26px;
+            padding-left: 22px
+        }
+
+        .timeline-dot {
+            position: absolute;
+            top: 0;
+            left: -11px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: var(--gold-300);
+            border: 3px solid #0f0f0f;
+            box-shadow: 0 0 10px var(--gold-300);
+            animation: pulse 2.8s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                box-shadow: 0 0 8px rgba(255, 215, 0, .6)
+            }
+
+            50% {
+                box-shadow: 0 0 18px rgba(255, 215, 0, .95)
+            }
+        }
+
+        .timeline-content {
+            background: var(--ink-800);
+            padding: 18px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 215, 0, .18);
+            transition: .25s;
+        }
+
+        .timeline-content:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 0 18px rgba(255, 215, 0, .25)
+        }
+
+        .timeline-content h4 {
+            color: var(--gold-300);
+            margin-bottom: 6px
+        }
+
+        .timeline-content h4 span {
+            color: var(--muted);
+            font-weight: 500;
+            font-size: .95rem
+        }
+
+        .timeline-content .time {
+            color: var(--muted-2);
+            font-size: .92rem;
+            display: block;
+            margin-bottom: 6px
+        }
+
+        .timeline-content p,
+        .timeline-content ul {
+            color: var(--muted);
+            font-size: .95rem
+        }
+
+        .timeline-content ul {
+            margin-left: 18px;
+            list-style: disc
+        }
+
+        @media (max-width:900px) {
+            .career-container {
+                grid-template-columns: 1fr
+            }
+        }
+
+        /* Contact */
+        .contact form {
+            max-width: 620px;
+            margin: 0 auto;
+            display: grid;
+            gap: 14px
+        }
+
+        .contact input,
+        .contact textarea {
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            outline: none;
+            font-size: 1rem;
+            background: #141414;
+            color: #fff;
+            border: 1px solid rgba(255, 215, 0, .18);
+        }
+
+        .contact button {
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 800;
+            background: var(--gold-300);
+            color: #0f0f0f;
+            transition: .25s;
+            box-shadow: 0 6px 24px rgba(255, 215, 0, .18);
+        }
+
+        .contact button:hover {
+            background: var(--gold-400);
+            transform: translateY(-2px)
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 24px;
+            background: #0b0b0b;
+            font-size: .95rem;
+            color: var(--muted-2)
+        }
+
+        /* Reveal on scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(18px);
+            transition: opacity .6s, transform .6s
+        }
+
+        .reveal.show {
+            opacity: 1;
+            transform: none
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">Arsh Samurai</div>
+        <ul class="nav-links">
+            <li><a href="#home" class="active">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#career">Career</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="menu-toggle"><i class="fas fa-bars"></i></div>
+    </nav>
+
+    <!-- Hero -->
+    <section id="home" class="hero">
+        <canvas id="goldParticles"></canvas>
+        <div class="hero-content">
+            <div class="avatar-wrap">
+                <img src="./images/IMG_20250429_153608_079.webp" alt="Arsh Samurai" />
+            </div>
+            <h1>Hi, I'm <span>Arsh Samurai</span></h1>
+            <h2>Aspiring JS / Python Developer</h2>
+            <div class="socials" style="margin-top:8px">
+                <a href="https://www.linkedin.com/in/arsh-samurai-62a2b2365" target="_blank"><i
+                        class="fab fa-linkedin"></i></a>
+                <a href="https://github.com/ArshSamurai" target="_blank"><i class="fab fa-github"></i></a>
+                <a href="mailto:arshsamurai003@gmail.com"><i class="fa fa-envelope"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="about reveal">
+        <h2>About Me</h2>
+        <div class="about-text">
+            <p>
+                Hello, I am <strong>Arsh Samurai</strong>, an aspiring
+                <strong>Software and Web Developer</strong> from Madurai, India.
+                I love building clean, efficient, and scalable digital solutions.
+            </p>
+            <p>
+                I recently completed a <strong>Full Stack Python Development</strong> course with hands-on
+                experience in <em>Python, Django, JavaScript, HTML, CSS, and MySQL</em>. I’m especially into
+                backend development, database design, and seamless front-end integration.
+            </p>
+            <p>
+                I bring structured problem-solving, attention to detail, and teamwork. My goal is to build
+                impactful software while growing as a full-stack developer.
+            </p>
+
+            <div class="about-highlights">
+                <div><i class="fas fa-code"></i> Full Stack Enthusiast</div>
+                <div><i class="fas fa-lightbulb"></i> Creative Problem Solver</div>
+                <div><i class="fas fa-users"></i> Team Collaboration</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills" class="skills reveal">
+        <h2>Skills</h2>
+        <div class="skills-container">
+            <h3>Technical Skills</h3>
+            <div class="skill">
+                <span>Python & Django</span>
+                <div class="progress">
+                    <div class="progress-inner" data-progress="85">85%</div>
+                </div>
+            </div>
+            <div class="skill">
+                <span>JavaScript (ES6+)</span>
+                <div class="progress">
+                    <div class="progress-inner" data-progress="75">75%</div>
+                </div>
+            </div>
+            <div class="skill">
+                <span>HTML5 & CSS3</span>
+                <div class="progress">
+                    <div class="progress-inner" data-progress="90">90%</div>
+                </div>
+            </div>
+            <div class="skill">
+                <span>MySQL</span>
+                <div class="progress">
+                    <div class="progress-inner" data-progress="70">70%</div>
+                </div>
+            </div>
+
+            <h3>Tools & Platforms</h3>
+            <div class="skill">
+                <span>Git & GitHub</span>
+                <div class="progress">
+                    <div class="progress-inner" data-progress="80">80%</div>
+                </div>
+            </div>
+            <div class="skill">
+                <span>VS Code</span>
+                <div class="progress">
+                    <div class="progress-inner" data-progress="95">95%</div>
+                </div>
+            </div>
+            <div class="skill">
+                <span>Digital Content Creation & Motion Graphics (Premiere Pro, After Effects)</span>
+                <div class="progress">
+                    <div class="progress-inner" data-progress="65">65%</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="projects reveal">
+        <h2>Projects</h2>
+        <div class="projects-container">
+            <div class="project-item tilt">
+                <h3>🛒 Shopping Cart Billing Application</h3>
+                <p>
+                    A dynamic e-commerce billing system built with <strong>Django</strong> and
+                    <strong>Razorpay</strong> for secure online payments. Features real-time cart updates,
+                    product management, and authentication.
+                </p>
+                <div class="tech-stack">
+                    <span>Python</span><span>Django</span><span>HTML</span><span>CSS</span>
+                    <span>JavaScript</span><span>PostgreSQL</span><span>Razorpay API</span>
+                </div>
+                <div class="project-links">
+                    <a href="https://github.com/ArshSamurai" target="_blank"><i class="fab fa-github"></i> View Code</a>
+                    <a href="#" class="demo disabled"><i class="fas fa-play"></i> Live Demo</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Career -->
+    <section id="career" class="career reveal">
+        <h2>Career Journey</h2>
+        <div class="career-container">
+            <div class="career-column">
+                <h3>Work Experience</h3>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <h4>Video Editor <span>@ Iunoware Pvt Ltd</span></h4>
+                            <span class="time">Nov 2024 – Feb 2025 | Madurai, India</span>
+                            <ul>
+                                <li>Refined video editing and motion graphics for marketing content.</li>
+                                <li>Collaborated with creative teams for consistent storytelling.</li>
+                                <li>Delivered polished videos under tight deadlines.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <h4>Video Editor Intern <span>@ Vinsup Infotech</span></h4>
+                            <span class="time">Jul 2024 – Sep 2024 | Madurai, India</span>
+                            <ul>
+                                <li>Edited corporate & educational content.</li>
+                                <li>Worked with senior editors to refine storytelling.</li>
+                                <li>Improved motion graphics techniques.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="career-column">
+                <h3>Education</h3>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <h4>B.C.A - Madurai Kamaraj University</h4>
+                            <span class="time">2021 – 2024</span>
+                            <p>CGPA: <strong>7.7</strong></p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <h4>HSC - Mangayarkarasi Higher Secondary School</h4>
+                            <span class="time">2021</span>
+                            <p>Percentage: <strong>78.42%</strong></p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <h4>SSLC - Mangayarkarasi Higher Secondary School</h4>
+                            <span class="time">2019</span>
+                            <p>Percentage: <strong>71.40%</strong></p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="contact reveal">
+        <h2>Contact Me</h2>
+        <form action="https://formspree.io/f/YOUR_ID" method="POST">
+            <input type="text" name="name" placeholder="Your Name" required>
+            <input type="email" name="email" placeholder="Your Email" required>
+            <textarea name="message" rows="5" placeholder="Your Message"></textarea>
+            <button type="submit">Send Message</button>
+        </form>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Arsh Samurai. All rights reserved.</p>
+    </footer>
+
+    <script>
+        /* -------- Always go to top on refresh -------- */
+        history.scrollRestoration = 'manual';
+        window.addEventListener('beforeunload', () => window.scrollTo(0, 0));
+        window.addEventListener('load', () => {
+            setTimeout(() => window.scrollTo({ top: 0, behavior: 'instant' }), 0);
+            if (location.hash) history.replaceState(null, document.title, window.location.pathname + window.location.search);
+        });
+
+        /* -------- Mobile Nav Toggle -------- */
+        const toggle = document.querySelector(".menu-toggle");
+        const navLinks = document.querySelector(".nav-links");
+        toggle.addEventListener("click", () => navLinks.classList.toggle("show"));
+
+        /* -------- Active Link on Scroll -------- */
+        const sections = document.querySelectorAll("section");
+        const navItems = document.querySelectorAll(".nav-links li a");
+        const setActive = () => {
+            let current = "";
+            sections.forEach(s => {
+                const top = s.offsetTop - 140;
+                if (scrollY >= top) current = s.getAttribute("id");
+            });
+            navItems.forEach(a => {
+                a.classList.toggle("active", a.getAttribute("href").includes(current));
+            });
+        };
+        window.addEventListener("scroll", setActive);
+
+        /* -------- Scroll Reveal -------- */
+        const io = new IntersectionObserver((entries) => {
+            entries.forEach(e => {
+                if (e.isIntersecting) { e.target.classList.add('show'); }
+            });
+        }, { threshold: 0.12 });
+        document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+        /* -------- Looping Skill Bars (yoyo animation) -------- */
+        const bars = document.querySelectorAll('.progress-inner');
+        let skillsStarted = false;
+
+        function startSkillsAnimation() {
+            if (skillsStarted) return;
+            bars.forEach((bar) => {
+                const max = parseInt(bar.dataset.progress, 10);
+                bar.style.width = max + '%';
+            });
+            skillsStarted = true;
+        }
+
+        // Trigger animation when the skills section is visible
+        const skillsSec = document.getElementById('skills');
+        const ioSkills = new IntersectionObserver((entries) => {
+            if (entries[0].isIntersecting) {
+                startSkillsAnimation();
+                ioSkills.disconnect();
+            }
+        }, { threshold: 0.2 });
+
+        ioSkills.observe(skillsSec);
+
+
+        /* -------- Parallax Tilt for project cards -------- */
+        const tilts = document.querySelectorAll('.tilt');
+        tilts.forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const r = card.getBoundingClientRect();
+                const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+                const rotX = (y - .5) * -8; const rotY = (x - .5) * 12;
+                card.style.transform = `perspective(800px) rotateX(${rotX}deg) rotateY(${rotY}deg) translateY(-6px)`;
+            });
+            card.addEventListener('mouseleave', () => { card.style.transform = 'translateY(0)'; });
+        });
+
+        /* -------- Golden Particles Canvas (looping) -------- */
+        const c = document.getElementById('goldParticles');
+        const ctx = c.getContext('2d');
+        let W, H, particles = [];
+        function resize() {
+            W = c.width = c.offsetWidth;
+            H = c.height = c.offsetHeight;
+        }
+        window.addEventListener('resize', resize); resize();
+
+        function spawn(n = 60) {
+            particles = new Array(n).fill(0).map(() => ({
+                x: Math.random() * W,
+                y: Math.random() * H,
+                r: Math.random() * 2.2 + 0.8,
+                a: Math.random() * Math.PI * 2,
+                s: Math.random() * 0.4 + 0.2,     // speed
+                o: Math.random() * 0.5 + 0.35     // opacity
+            }));
+        }
+        spawn();
+
+        function draw() {
+            ctx.clearRect(0, 0, W, H);
+            particles.forEach(p => {
+                p.x += Math.cos(p.a) * p.s;
+                p.y += Math.sin(p.a) * p.s * 0.6;
+                p.a += (Math.random() - 0.5) * 0.05;
+
+                if (p.x < -20) p.x = W + 20; if (p.x > W + 20) p.x = -20;
+                if (p.y < -20) p.y = H + 20; if (p.y > H + 20) p.y = -20;
+
+                const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 3.2);
+                grad.addColorStop(0, `rgba(255,215,0,${p.o})`);
+                grad.addColorStop(1, 'rgba(255,215,0,0)');
+                ctx.fillStyle = grad;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                ctx.fill();
+            });
+            requestAnimationFrame(draw);
+        }
+        requestAnimationFrame(draw);
+
+        /* -------- Minor: navbar darker after scroll -------- */
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('.navbar');
+            nav.classList.toggle('scrolled', window.scrollY > 24);
+        });
+    </script>
+</body>
+
+</html>
